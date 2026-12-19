@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500&family=Noto+Serif+Bengali:wght@600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=4" />
+<link rel="stylesheet" href="assets/style.css?v=5" />
 </head>
 <body>
 
@@ -453,7 +453,7 @@
           <div class="contact-item">
             <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
             <div>
-              <p class="contact-label">Director</p>
+              <p class="contact-label">Founder &amp; Research Director</p>
               <a href="mailto:tahmid@thinklabep.org">tahmid@thinklabep.org</a>
             </div>
           </div>
@@ -491,7 +491,8 @@
             <textarea id="cfMsg" placeholder="Tell us about yourself or your inquiry..." rows="4" required></textarea>
           </div>
           <button type="submit" class="btn-primary full-width">Send Message</button>
-          <p class="form-note">Opens your email app, addressed to contact@thinklabep.org.</p>
+          <p class="form-note">Opens your email app with your message ready to send to contact@thinklabep.org.</p>
+          <p class="form-fallback" id="formFallback" hidden>Nothing opened? Email us directly at <a href="mailto:contact@thinklabep.org">contact@thinklabep.org</a>.</p>
         </form>
       </div>
     </div>
@@ -571,11 +572,15 @@
   document.getElementById('contactForm').addEventListener('submit', e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    const subject = `Website inquiry from ${v('cfName')} (${v('cfRole')})`;
+    const role = document.getElementById('cfRole').value;
+    const subject = `Website inquiry from ${v('cfName')} (${role})`;
     const body = `${v('cfMsg')}
 
-${v('cfName')}
-${v('cfEmail')}`;
+—
+Name: ${v('cfName')}
+Email: ${v('cfEmail')}
+I am a: ${role}`;
+    document.getElementById('formFallback').hidden = false;
     window.location.href = `mailto:contact@thinklabep.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -590,6 +595,7 @@ ${v('cfEmail')}`;
     f.allowFullscreen = true;
     f.className = 'yt-frame';
     btn.replaceWith(f);
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   document.querySelectorAll('.yt-facade').forEach(b => b.addEventListener('click', () => playIntro(b)));
   document.querySelectorAll('[data-play]').forEach(a => a.addEventListener('click', () => playIntro(document.querySelector('.yt-facade'))));
