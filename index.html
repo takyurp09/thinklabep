@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" href="assets/images/favicon.png" />
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500&family=Noto+Serif+Bengali:wght@600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=5" />
+<link rel="stylesheet" href="assets/style.css?v=6" />
 </head>
 <body>
 
@@ -613,6 +613,31 @@ I am a: ${role}`;
     const email = document.getElementById('subEmail').value.trim();
     window.location.href = `mailto:contact@thinklabep.org?subject=${encodeURIComponent('Subscribe me to ThinkLab updates')}&body=${encodeURIComponent('Please add ' + email + ' to the ThinkLab email list.')}`;
   });
+
+  // Polish: reading-progress bar, scroll-reveal for cards and headings
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  if ('IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.research-card, .join-card, .series-card, .latest-item, .pub-item, .blog-card, .video-card, .value-tag, .founder-card, .contact-item, .contact-form-wrap, .about-text');
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', (i % 3) * 0.08 + 's');
+      io.observe(el);
+    });
+  }
 </script>
 </body>
 </html>
